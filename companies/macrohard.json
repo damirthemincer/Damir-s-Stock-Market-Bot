@@ -1,0 +1,8 @@
+{
+    "name": "Macrohard",
+    "desc": "Well-known technology corporation, recently invested into Artifical Intelligence. Also a major enterprise corporation.",
+    "start_stock": 500,
+    "current_stock": 500,
+    "risk": 3,
+    "shares": 1000000
+}
