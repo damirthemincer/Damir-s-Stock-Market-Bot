@@ -1,0 +1,8 @@
+{
+    "name": "AMB",
+    "desc": "Major technology corporation. Sells primarily CPU's and GPU's for a fair price.",
+    "start_stock": 225,
+    "current_stock": 225,
+    "risk": 6,
+    "shares": 1000000
+}

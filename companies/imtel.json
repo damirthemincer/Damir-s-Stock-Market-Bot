@@ -1,0 +1,8 @@
+{
+    "name": "Imtel",
+    "desc": "Major technology corporation. Sells primarily CPU's, as well as playing stakes in Artifical Intelligence (AI).",
+    "start_stock": 650,
+    "current_stock": 650,
+    "risk": 4,
+    "shares": 1000000
+}

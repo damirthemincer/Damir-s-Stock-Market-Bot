@@ -1,0 +1,8 @@
+{
+    "name": "Netflicks",
+    "desc": "Popular streaming service. Known to stream major TV Shows and Movies, while creating their own Netflicks Originals.",
+    "start_stock": 375,
+    "current_stock": 375,
+    "risk": 7,
+    "shares": 1000000
+}

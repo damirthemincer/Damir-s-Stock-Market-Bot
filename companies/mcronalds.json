@@ -1,0 +1,8 @@
+{
+    "name": "McRonalds",
+    "desc": "Highly famous fast-food chain, known for their burgers and thousands of franchises across America.",
+    "start_stock": 525,
+    "current_stock": 525,
+    "risk": 4,
+    "shares": 1000000
+}

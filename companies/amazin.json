@@ -1,0 +1,8 @@
+{
+    "name": "Amazin",
+    "desc": "A corporation that specializes in package delivery, but also sells major internet cloud service, known as Amazin Web Services (AWS).",
+    "start_stock": 450,
+    "current_stock": 450,
+    "risk": 6,
+    "shares": 1000000
+}

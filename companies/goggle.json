@@ -1,0 +1,8 @@
+{
+    "name": "Goggle",
+    "desc": "Very popular corporation. Known for their ecosystems and their major search engine, Chrone.",
+    "start_stock": 200,
+    "current_stock": 200,
+    "risk": 5,
+    "shares": 1000000
+}

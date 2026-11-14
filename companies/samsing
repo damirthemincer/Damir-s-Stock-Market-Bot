@@ -1,0 +1,8 @@
+{
+    "name": "Samsing",
+    "desc": "Popular phone and technology brand. Not to be confused with other companies that share the same name as them, such as Samsing Displays.",
+    "start_stock": 300,
+    "current_stock": 300,
+    "risk": 3,
+    "shares": 1000000
+}
