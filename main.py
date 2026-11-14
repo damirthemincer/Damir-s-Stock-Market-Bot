@@ -15,13 +15,6 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 # Global Functions
 
 
-def test_job():
-    print("This is a second")
-
-
-schedule.every().second.do(test_job)
-
-
 def stock_rand(stock: int):
     stock_rand_num = random.randint(0, 2)
     if stock_rand_num == 0:
@@ -44,9 +37,28 @@ intents.message_content = True
 # Tasks loop
 
 
-@tasks.loop(seconds=0.5)
+@tasks.loop(seconds=10)
+async def update_stock_price():
+    for file_path in Path('companies/').iterdir():
+        with open(f"companies/{file_path.name}", "r") as file:
+            data = json.load(file)
+            current_price = data["current_stock"]
+            updated_price = stock_rand(current_price)
+            data["current_stock"] = updated_price
+            print(updated_price)
+
+            with open(f"companies/{file_path.name}", "w") as file:
+                json.dump(data, file, indent=1)
+
+
+@update_stock_price.before_loop
+async def before_update_stock_price():
+    await bot.wait_until_ready()
+
+
+@tasks.loop(seconds=1)
 async def every_second_task():
-    schedule.run_pending()
+    print("This is a second")
 
 
 @every_second_task.before_loop
@@ -70,6 +82,8 @@ async def on_ready():
         print(f"Synced {len(synced)} slash command(s)")
         every_second_task.start()
         print("Started every_second_task()")
+        update_stock_price.start()
+        print("Started update_stock_price()")
     except Exception as e:
         print(f"Sync failed: {e}")
 
