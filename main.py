@@ -112,13 +112,18 @@ async def test_rand(ctx):
 @bot.command()
 async def start(ctx):
     user = ctx.author.id
-    amount = 20
-    data = {
-        "amount": amount
-    }
-    with open(f"user_data/{user}.json", "w") as file:
-        json.dump(data, file)
-    await ctx.reply("Placeholder Text")
+    check_path = Path(f"user_data/{user}.json")
+    if check_path.is_file():
+        await ctx.reply("You've already started, get to investing!")
+        return
+    else:
+        amount = 20
+        data = {
+            "amount": amount
+        }
+        with open(f"user_data/{user}.json", "w") as file:
+            json.dump(data, file)
+        await ctx.reply("You are now ready to start investing!")
 
 # Slash command
 
@@ -150,6 +155,24 @@ async def company(interaction: discord.Interaction, target: str):
         data = json.load(file)
         message = f"Name: **{data["name"]}** \nDescription: *{data["desc"]}* \nCurrent individual share price: **{str(data["current_stock"])}** \nRisk: **{str(data["risk"])}/10** \nOutstanding Shares: **{str(data["shares"])}**"
     await interaction.response.send_message(message)
+
+
+@bot.tree.command(name="start", description="Use this command first before starting anything")
+async def start(interaction: discord.Interaction):
+    user = str(interaction.user.id)
+    check_path = Path(f"user_data/{user}.json")
+    if check_path.is_file():
+        await interaction.response.send_message(
+            "You've already started, get to investing!")
+        return
+    else:
+        amount = 20
+        data = {
+            "amount": amount
+        }
+        with open(f"user_data/{user}.json", "w") as file:
+            json.dump(data, file)
+        await interaction.response.send_message("You are now ready to start investing!")
 
 # Run bot
 bot.run(TOKEN)
