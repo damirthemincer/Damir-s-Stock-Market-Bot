@@ -14,17 +14,61 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 
 # Global Functions
 
+"""
+Randomizer Chances
+
+30%: Stays the same (* 1.0)
+15%: * 1.03
+10%: * 0.98
+10%: * 1.02
+7.5%: * 1.15
+7.5%: * 0.85
+7.5%: * 1.1
+7.5%: * 0.9
+3%: * 1.2
+1%: * 0.75
+0.5%: * 0.40
+0.5%: * 1.5
+"""
+
 
 def stock_rand(stock: int):
-    stock_rand_num = random.randint(0, 2)
-    if stock_rand_num == 0:
+    stock_rand_num = random.randint(0, 1000)
+    if 0 <= stock_rand_num <= 300:
+        stock *= 1.0
+        return round(stock)
+    elif 301 <= stock_rand_num <= 450:
+        stock *= 1.03
+        return round(stock)
+    elif 451 <= stock_rand_num <= 550:
+        stock *= 0.98
+        return round(stock)
+    elif 551 <= stock_rand_num <= 650:
+        stock *= 1.02
+        return round(stock)
+    elif 651 <= stock_rand_num <= 725:
+        stock *= 1.15
+        return round(stock)
+    elif 726 <= stock_rand_num <= 800:
+        stock *= 0.85
+        return round(stock)
+    elif 801 <= stock_rand_num <= 875:
         stock *= 1.1
         return round(stock)
-    elif stock_rand_num == 1:
+    elif 876 <= stock_rand_num <= 950:
         stock *= 0.9
         return round(stock)
-    elif stock_rand_num == 2:
-        stock *= 1.3
+    elif 951 <= stock_rand_num <= 980:
+        stock *= 1.2
+        return round(stock)
+    elif 981 <= stock_rand_num <= 990:
+        stock *= 0.75
+        return round(stock)
+    elif 991 <= stock_rand_num <= 995:
+        stock *= 0.4
+        return round(stock)
+    elif 996 <= stock_rand_num <= 1000:
+        stock *= 1.5
         return round(stock)
 
 
