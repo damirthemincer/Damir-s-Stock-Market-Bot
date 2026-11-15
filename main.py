@@ -32,47 +32,72 @@ Randomizer Chances
 """
 
 
-def stock_rand(stock: int):
+def stock_rand(stock: int, risk: int):
     stock_rand_num = random.randint(0, 1000)
+    # Applied Risk
+    if risk == 1:
+        applied_risk = 1.05
+    elif risk == 2:
+        applied_risk = 1.1
+    elif risk == 3:
+        applied_risk = 1.15
+    elif risk == 4:
+        applied_risk = 1.2
+    elif risk == 5:
+        applied_risk = 1.25
+    elif risk == 6:
+        applied_risk = 1.3
+    elif risk == 7:
+        applied_risk = 1.35
+    elif risk == 8:
+        applied_risk = 1.4
+    elif risk == 9:
+        applied_risk = 1.45
+    elif risk == 10:
+        applied_risk = 1.5
+
+    # Stock Rand * applied_risk
+
     if 0 <= stock_rand_num <= 300:
         stock *= 1.0
         return round(stock)
     elif 301 <= stock_rand_num <= 450:
-        stock *= 1.03
+        stock *= 1.03 * applied_risk
         return round(stock)
     elif 451 <= stock_rand_num <= 550:
-        stock *= 0.98
+        stock *= 0.98 / applied_risk
         return round(stock)
     elif 551 <= stock_rand_num <= 650:
-        stock *= 1.02
+        stock *= 1.02 * applied_risk
         return round(stock)
     elif 651 <= stock_rand_num <= 725:
-        stock *= 1.15
+        stock *= 1.15 * applied_risk
         return round(stock)
     elif 726 <= stock_rand_num <= 800:
-        stock *= 0.85
+        stock *= 0.85 / applied_risk
         return round(stock)
     elif 801 <= stock_rand_num <= 875:
-        stock *= 1.1
+        stock *= 1.1 * applied_risk
         return round(stock)
     elif 876 <= stock_rand_num <= 950:
-        stock *= 0.9
+        stock *= 0.9 / applied_risk
         return round(stock)
     elif 951 <= stock_rand_num <= 980:
-        stock *= 1.2
+        stock *= 1.2 * applied_risk
         return round(stock)
     elif 981 <= stock_rand_num <= 990:
-        stock *= 0.75
+        stock *= 0.75 / applied_risk
         return round(stock)
     elif 991 <= stock_rand_num <= 995:
-        stock *= 0.4
+        stock *= 0.4 / applied_risk
         return round(stock)
     elif 996 <= stock_rand_num <= 1000:
-        stock *= 1.5
+        stock *= 1.5 * applied_risk
         return round(stock)
 
 
 # Global Variables
+
 
 # Intents
 intents = discord.Intents.default()
@@ -87,10 +112,10 @@ async def update_stock_price():
         with open(f"active_company_data/{file_path.name}", "r") as file:
             data = json.load(file)
             current_price = data["current_stock"]
-            updated_price = stock_rand(current_price)
+            risk = data["risk"]
+            updated_price = stock_rand(current_price, risk=risk)
             data["current_stock"] = updated_price
             print(updated_price)
-
             with open(f"active_company_data/{file_path.name}", "w") as file:
                 json.dump(data, file, indent=1)
 
