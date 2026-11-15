@@ -96,6 +96,15 @@ def stock_rand(stock: int, risk: int):
         return round(stock)
 
 
+def has_started(user_id):
+    str(user_id)
+    check_path = Path(f"user_data/{user_id}.json")
+    if check_path.is_file():
+        return True
+    else:
+        return False
+
+
 # Global Variables
 
 
@@ -207,6 +216,7 @@ async def start(ctx):
         with open(f"user_data/{user}.json", "w") as file:
             json.dump(data, file)
         await ctx.reply("You are now ready to start investing!")
+
 
 # Slash command
 
