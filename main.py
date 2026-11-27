@@ -196,6 +196,12 @@ async def company(ctx, target):
     await ctx.reply(message)
 
 
+@company.error
+async def company_error(ctx, error):
+    if isinstance(error, commands.MissingRequiredArgument):
+        await ctx.reply(f"You missed a required parameter: `{error.param.name}` \n-# A parameter is a missing value in your command, in this case you are missing the *{error.param.name}* parameter.")
+
+
 @bot.command()
 async def test_rand(ctx):
     await ctx.reply(str(stock_rand(stock=25)))
@@ -209,7 +215,7 @@ async def start(ctx):
         await ctx.reply("You've already started, get to investing!")
         return
     else:
-        amount = 20
+        amount = 1000
         data = {
             "amount": amount
         }
@@ -230,6 +236,54 @@ async def profile(ctx):
             data = json.load(file)
             message = f"User: **{username}** \nUser ID: **{user}** \nBalance: **{data["amount"]}**"
         await ctx.reply(message)
+
+
+@bot.command()
+async def buy(ctx, target_company, amount_buy):
+    user = ctx.author.id
+    target_company = str(target_company.lower())
+    amount_buy = int(amount_buy)
+    if amount_buy == 0:
+        await ctx.reply("You bought 0 shares🤯")
+        return
+    if amount_buy < 0:
+        await ctx.reply("Please put a value greater or equal to 1.")
+        return
+    check_path = Path(f"active_company_data/{target_company}.json")
+    if not check_path.is_file():
+        await ctx.reply("Company does not exist, or you made a typo. Please double check your message.")
+        return
+    if has_started(user) == False:
+        await ctx.reply("You haven't started yet, please start by using `/start`")
+        return
+    else:
+        with open(f"active_company_data/{target_company}.json", "r") as file:
+            company_data = json.load(file)
+            if amount_buy > company_data["shares"]:
+                await ctx.reply("You cannot buy more shares than what is available.")
+                return
+            with open(f"user_data/{user}.json") as file:
+                user_data = json.load(file)
+                if amount_buy * company_data["current_stock"] > user_data["amount"]:
+                    await ctx.reply("You cannot buy more than you can afford.")
+                    return
+                else:
+                    total = amount_buy * company_data["current_stock"]
+                    user_data["amount"] -= total
+                    user_data[f"{target_company}"] = amount_buy
+                    with open(f"user_data/{user}.json", "w") as file:
+                        json.dump(user_data, file, indent=1)
+                    company_data["shares"] -= amount_buy
+                    company_name = company_data["name"]
+                    with open(f"active_company_data/{target_company}.json", "w") as file:
+                        json.dump(company_data, file)
+                    await ctx.reply(f"You have bought {str(amount_buy)} share(s) of {str(company_name)} for {str(total)}.")
+
+
+@buy.error
+async def buy_error(ctx, error):
+    if isinstance(error, commands.MissingRequiredArgument):
+        await ctx.reply(f"You missed a required parameter: `{error.param.name}` \n-# A parameter is a missing value in your command, in this case you are missing the *{error.param.name}* parameter.")
 
 
 # Slash command
@@ -273,7 +327,7 @@ async def start(interaction: discord.Interaction):
             "You've already started, get to investing!")
         return
     else:
-        amount = 20
+        amount = 1000
         data = {
             "amount": amount
         }
@@ -294,6 +348,51 @@ async def profile(interaction: discord.Interaction):
             data = json.load(file)
             message = f"User: **{username}** \nUser ID: **{user}** \nBalance: **{data["amount"]}**"
         await interaction.response.send_message(message)
+
+
+@bot.tree.command(name="buy", description="Buy a share of a company!")
+@app_commands.describe(target_company="Put a companies name, capitalization doesn't matter.")
+@app_commands.describe(amount_buy="Put how many shares of a company you are planning to buy.")
+async def buy(interaction: discord.Interaction, target_company: str, amount_buy: int):
+    user = str(interaction.user.id)
+    target_company = str(target_company.lower())
+    amount_buy = int(amount_buy)
+    if amount_buy == 0:
+        await interaction.response.send_message("You bought 0 shares🤯")
+        return
+    if amount_buy < 0:
+        await interaction.response.send_message("Please put a value greater or equal to 1.")
+        return
+    check_path = Path(f"active_company_data/{target_company}.json")
+    if not check_path.is_file():
+        await interaction.response.send_message("Company does not exist, or you made a typo. Please double check your message.")
+        return
+    if has_started(user) == False:
+        await interaction.response.send_message("You haven't started yet, please start by using `/start`")
+        return
+    else:
+        with open(f"active_company_data/{target_company}.json", "r") as file:
+            company_data = json.load(file)
+            if amount_buy > company_data["shares"]:
+                await interaction.response.send_message("You cannot buy more shares than what is available.")
+                return
+            with open(f"user_data/{user}.json") as file:
+                user_data = json.load(file)
+                if amount_buy * company_data["current_stock"] > user_data["amount"]:
+                    await interaction.response.send_message("You cannot buy more than you can afford.")
+                    return
+                else:
+                    total = amount_buy * company_data["current_stock"]
+                    user_data["amount"] -= total
+                    user_data[f"{target_company}"] = amount_buy
+                    with open(f"user_data/{user}.json", "w") as file:
+                        json.dump(user_data, file, indent=1)
+                    company_data["shares"] -= amount_buy
+                    company_name = company_data["name"]
+                    with open(f"active_company_data/{target_company}.json", "w") as file:
+                        json.dump(company_data, file)
+                    await interaction.response.send_message(f"You have bought {str(amount_buy)} share(s) of {str(company_name)} for {str(total)}.")
+
 
 # Run bot
 bot.run(TOKEN)
