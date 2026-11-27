@@ -218,6 +218,20 @@ async def start(ctx):
         await ctx.reply("You are now ready to start investing!")
 
 
+@bot.command()
+async def profile(ctx):
+    user = ctx.author.id
+    username = ctx.author.name
+    if has_started(user) == False:
+        await ctx.reply("You haven't started yet, please start by using `/start`")
+        return
+    else:
+        with open(f"user_data/{user}.json", "r") as file:
+            data = json.load(file)
+            message = f"User: **{username}** \nUser ID: **{user}** \nBalance: **{data["amount"]}**"
+        await ctx.reply(message)
+
+
 # Slash command
 
 
@@ -266,6 +280,20 @@ async def start(interaction: discord.Interaction):
         with open(f"user_data/{user}.json", "w") as file:
             json.dump(data, file)
         await interaction.response.send_message("You are now ready to start investing!")
+
+
+@bot.tree.command(name="profile", description="View your profile")
+async def profile(interaction: discord.Interaction):
+    user = str(interaction.user.id)
+    username = str(interaction.user.name)
+    if has_started(user) == False:
+        await interaction.response.send_message("You haven't started yet, please start by using `/start`")
+        return
+    else:
+        with open(f"user_data/{user}.json", "r") as file:
+            data = json.load(file)
+            message = f"User: **{username}** \nUser ID: **{user}** \nBalance: **{data["amount"]}**"
+        await interaction.response.send_message(message)
 
 # Run bot
 bot.run(TOKEN)
