@@ -217,10 +217,11 @@ async def start(ctx):
     else:
         amount = 1000
         data = {
-            "amount": amount
+            "amount": amount,
+            "shares": {}
         }
         with open(f"user_data/{user}.json", "w") as file:
-            json.dump(data, file)
+            json.dump(data, file, indent=1)
         await ctx.reply("You are now ready to start investing!")
 
 
@@ -270,13 +271,14 @@ async def buy(ctx, target_company, amount_buy):
                 else:
                     total = amount_buy * company_data["current_stock"]
                     user_data["amount"] -= total
-                    user_data[f"{target_company}"] = amount_buy
+                    user_data["shares"][target_company] = user_data["shares"].get(
+                        target_company, 0) + amount_buy
                     with open(f"user_data/{user}.json", "w") as file:
                         json.dump(user_data, file, indent=1)
                     company_data["shares"] -= amount_buy
                     company_name = company_data["name"]
                     with open(f"active_company_data/{target_company}.json", "w") as file:
-                        json.dump(company_data, file)
+                        json.dump(company_data, file, indent=1)
                     await ctx.reply(f"You have bought {str(amount_buy)} share(s) of {str(company_name)} for {str(total)}.")
 
 
@@ -329,10 +331,11 @@ async def start(interaction: discord.Interaction):
     else:
         amount = 1000
         data = {
-            "amount": amount
+            "amount": amount,
+            "shares": {}
         }
         with open(f"user_data/{user}.json", "w") as file:
-            json.dump(data, file)
+            json.dump(data, file, indent=1)
         await interaction.response.send_message("You are now ready to start investing!")
 
 
@@ -384,13 +387,14 @@ async def buy(interaction: discord.Interaction, target_company: str, amount_buy:
                 else:
                     total = amount_buy * company_data["current_stock"]
                     user_data["amount"] -= total
-                    user_data[f"{target_company}"] = amount_buy
+                    user_data["shares"][target_company] = user_data["shares"].get(
+                        target_company, 0) + amount_buy
                     with open(f"user_data/{user}.json", "w") as file:
                         json.dump(user_data, file, indent=1)
                     company_data["shares"] -= amount_buy
                     company_name = company_data["name"]
                     with open(f"active_company_data/{target_company}.json", "w") as file:
-                        json.dump(company_data, file)
+                        json.dump(company_data, file, indent=1)
                     await interaction.response.send_message(f"You have bought {str(amount_buy)} share(s) of {str(company_name)} for {str(total)}.")
 
 
